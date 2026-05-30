@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陶艺集市摊位管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏺 陶艺集市摊位管理系统</h1>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="markets">集市管理</button>
+            <button class="tab-btn" data-tab="vendors">摊主档案</button>
+            <button class="tab-btn" data-tab="allocations">摊位分配</button>
+            <button class="tab-btn" data-tab="sales">销售额录入</button>
+            <button class="tab-btn" data-tab="reports">集市报表</button>
+        </nav>
+
+        <main>
+            <section id="markets" class="tab-content active">
+                <div class="card">
+                    <h2>添加集市</h2>
+                    <form id="marketForm">
+                        <div class="form-row">
+                            <label>集市名称：</label>
+                            <input type="text" id="marketName" required>
+                        </div>
+                        <div class="form-row">
+                            <label>日期：</label>
+                            <input type="date" id="marketDate" required>
+                        </div>
+                        <div class="form-row">
+                            <label>地点：</label>
+                            <input type="text" id="marketLocation" required>
+                        </div>
+                        <div class="form-row">
+                            <label>摊位总数：</label>
+                            <input type="number" id="marketBooths" min="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">添加集市</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>集市列表</h2>
+                    <table id="marketsTable">
+                        <thead>
+                            <tr>
+                                <th>名称</th>
+                                <th>日期</th>
+                                <th>地点</th>
+                                <th>摊位总数</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="vendors" class="tab-content">
+                <div class="card">
+                    <h2>添加摊主</h2>
+                    <form id="vendorForm">
+                        <div class="form-row">
+                            <label>姓名：</label>
+                            <input type="text" id="vendorName" required>
+                        </div>
+                        <div class="form-row">
+                            <label>手机：</label>
+                            <input type="tel" id="vendorPhone" required>
+                        </div>
+                        <div class="form-row">
+                            <label>主营品类：</label>
+                            <select id="vendorCategory" required>
+                                <option value="茶壶">茶壶</option>
+                                <option value="花器">花器</option>
+                                <option value="餐具">餐具</option>
+                                <option value="装饰">装饰</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">添加摊主</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>摊主列表</h2>
+                    <table id="vendorsTable">
+                        <thead>
+                            <tr>
+                                <th>姓名</th>
+                                <th>手机</th>
+                                <th>主营品类</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="allocations" class="tab-content">
+                <div class="card">
+                    <h2>分配摊位</h2>
+                    <form id="allocationForm">
+                        <div class="form-row">
+                            <label>选择集市：</label>
+                            <select id="allocationMarket" required>
+                                <option value="">请选择集市</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label>摊位号：</label>
+                            <input type="number" id="allocationBooth" min="1" placeholder="请输入1到摊位总数之间的数字" required>
+                        </div>
+                        <div class="form-row">
+                            <label>选择摊主：</label>
+                            <select id="allocationVendor" required>
+                                <option value="">请选择摊主</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">分配摊位</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>摊位分配列表</h2>
+                    <table id="allocationsTable">
+                        <thead>
+                            <tr>
+                                <th>集市</th>
+                                <th>摊位号</th>
+                                <th>摊主</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="sales" class="tab-content">
+                <div class="card">
+                    <h2>录入销售额</h2>
+                    <form id="saleForm">
+                        <div class="form-row">
+                            <label>选择集市：</label>
+                            <select id="saleMarket" required>
+                                <option value="">请选择集市</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label>选择摊主：</label>
+                            <select id="saleVendor" required>
+                                <option value="">请选择摊主</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label>销售额（分）：</label>
+                            <input type="number" id="saleAmount" min="0" placeholder="整数分，如1000表示10元" required>
+                        </div>
+                        <div class="form-row">
+                            <label>日期：</label>
+                            <input type="date" id="saleDate" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">录入销售额</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>销售记录</h2>
+                    <table id="salesTable">
+                        <thead>
+                            <tr>
+                                <th>集市</th>
+                                <th>摊主</th>
+                                <th>销售额（元）</th>
+                                <th>日期</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="reports" class="tab-content">
+                <div class="card">
+                    <h2>集市报表</h2>
+                    <div class="form-row">
+                        <label>选择集市：</label>
+                        <select id="reportMarket">
+                            <option value="">请选择集市</option>
+                        </select>
+                    </div>
+                    <div id="reportContent"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
